@@ -106,13 +106,46 @@
     </inertial>
   </link>
 
-  <!-- Kamera Yuva Linki (Faz 3 Hazirligi) -->
-  <link name="camera_mount_link"/>
+  <!-- Kamera Linki (Faz 3: On Kamera) -->
+  <link name="camera_mount_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 ${pi/2} 0"/>
+      <geometry>
+        <cylinder radius="0.015" length="0.03"/>
+      </geometry>
+      <material name="tire_black"/>
+    </visual>
+  </link>
   <joint name="camera_mount_joint" type="fixed">
     <parent link="base_link"/>
     <child link="camera_mount_link"/>
     <origin xyz="0.16 0 0.155" rpy="0 0 0"/>
   </joint>
+
+  <!-- Kamera Sensoru: Gazebo'nun kamerayi simule edip /camera topic'ine
+       goruntu yayinlamasini saglar. Dunya dosyasinda gz-sim-sensors-system
+       eklentisi zaten acik oldugu icin baska bir ayara gerek yok. -->
+  <gazebo reference="camera_mount_link">
+    <sensor name="front_camera" type="camera">
+      <pose>0 0 0 0 0 0</pose>
+      <camera>
+        <horizontal_fov>1.25</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.05</near>
+          <far>20.0</far>
+        </clip>
+      </camera>
+      <always_on>true</always_on>
+      <update_rate>15</update_rate>
+      <visualize>true</visualize>
+      <topic>camera</topic>
+    </sensor>
+  </gazebo>
 
   <!-- Tekerlek Makrosu -->
   <xacro:macro name="rover_wheel" params="prefix x_pos y_pos">

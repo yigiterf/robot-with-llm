@@ -3,3 +3,4 @@ install/
 log/
 __pycache__/
 *.pyc
+dev_notes/
